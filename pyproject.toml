@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stt-keyboard"
+version = "1.0.0"
+description = "Local speech-to-text transcription app for KDE Plasma"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "PyQt6>=6.5",
+    "faster-whisper>=1.0.0",
+    "sounddevice>=0.4.6",
+    "numpy>=1.24",
+]
+
+[project.scripts]
+stt-keyboard = "stt_keyboard.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
