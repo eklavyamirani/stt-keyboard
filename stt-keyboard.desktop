@@ -2,7 +2,7 @@
 Type=Application
 Name=STT Keyboard
 Comment=Local speech-to-text transcription
-Exec=/home/eklavyamirani/repositories/stt-keyboard/.venv/bin/stt-keyboard
+Exec=stt-keyboard
 Icon=audio-input-microphone
 Categories=Utility;Audio;Accessibility;
 Keywords=speech;transcription;whisper;dictation;
