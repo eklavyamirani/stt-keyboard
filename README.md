@@ -20,23 +20,41 @@ Local speech-to-text transcription app for Arch Linux / KDE Plasma. Click a syst
 
 ## Installation
 
-### From source
+### Quick Install (Recommended)
+
+Requires `pipx` and `portaudio`. No sudo needed for the app itself.
 
 ```bash
-# Install system dependency
+# Install portaudio (one-time system dependency)
 sudo pacman -S portaudio
 
-# Clone and set up virtual environment
-git clone <repo-url> stt-keyboard
+# Clone and run install script
+git clone https://github.com/eklavyamirani/stt-keyboard.git
 cd stt-keyboard
-python -m venv .venv
-source .venv/bin/activate
-pip install .
+./install.sh
+```
+
+This installs stt-keyboard to `~/.local/bin/` and adds a desktop entry to your application launcher.
+
+### Using pipx directly
+
+```bash
+# Install portaudio first
+sudo pacman -S portaudio
+
+# Install with pipx from GitHub
+pipx install git+https://github.com/eklavyamirani/stt-keyboard.git
+
+# Copy desktop file for app launcher integration
+curl -o ~/.local/share/applications/stt-keyboard.desktop \
+  https://raw.githubusercontent.com/eklavyamirani/stt-keyboard/master/stt-keyboard.desktop
 ```
 
 ### Development install
 
 ```bash
+git clone https://github.com/eklavyamirani/stt-keyboard.git
+cd stt-keyboard
 python -m venv .venv
 source .venv/bin/activate
 pip install -e .
@@ -44,13 +62,10 @@ pip install -e .
 
 ## Usage
 
-```bash
-# If using the virtual environment
-source .venv/bin/activate
-stt-keyboard
+After installation, search for "STT Keyboard" in your application launcher, or run from terminal:
 
-# Or run directly without activating
-.venv/bin/stt-keyboard
+```bash
+stt-keyboard
 ```
 
 The app starts in the system tray:
@@ -81,13 +96,24 @@ Transcription history is saved to `~/.local/share/stt-keyboard/history.json`.
 
 ## Autostart
 
-To start STT Keyboard automatically on login, copy the desktop file:
+To start STT Keyboard automatically on login:
 
+1. Open System Settings → Autostart
+2. Click "Add Application"
+3. Search for "STT Keyboard" and add it
+
+Or manually:
 ```bash
-cp stt-keyboard.desktop ~/.config/autostart/
+cp ~/.local/share/applications/stt-keyboard.desktop ~/.config/autostart/
 ```
 
-> **Note:** The `.desktop` file uses the absolute path to the venv binary. If you move the project directory, update the `Exec=` line in the `.desktop` file accordingly.
+## Uninstall
+
+```bash
+pipx uninstall stt-keyboard
+rm ~/.local/share/applications/stt-keyboard.desktop
+rm ~/.config/autostart/stt-keyboard.desktop 2>/dev/null
+```
 
 ## License
 
