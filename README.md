@@ -16,6 +16,7 @@ Local speech-to-text transcription app for Arch Linux / KDE Plasma. Click a syst
 - Arch Linux with KDE Plasma
 - Python 3.10+
 - PortAudio (`sudo pacman -S portaudio`)
+- wl-clipboard (`sudo pacman -S wl-clipboard`) — for clipboard support on Wayland
 - A microphone
 
 ## Installation
@@ -25,8 +26,8 @@ Local speech-to-text transcription app for Arch Linux / KDE Plasma. Click a syst
 Requires `pipx` and `portaudio`. No sudo needed for the app itself.
 
 ```bash
-# Install portaudio (one-time system dependency)
-sudo pacman -S portaudio
+# Install system dependencies
+sudo pacman -S portaudio wl-clipboard
 
 # Clone and run install script
 git clone https://github.com/eklavyamirani/stt-keyboard.git
